@@ -1,0 +1,360 @@
+/* =============================================
+   CHẤM CÔNG CỦA TÔI - Check-in/Out & Face Verify
+   ============================================= */
+
+/* Check-in / Check-out Section */
+.checkin-section {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Main action buttons */
+.checkin-btn {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 40px;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  font-family: var(--font-main);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  flex: 1;
+  min-width: 280px;
+  max-width: 420px;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.checkin-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.checkin-btn:hover::before {
+  opacity: 1;
+}
+
+.checkin-btn:active {
+  transform: scale(0.97);
+}
+
+.checkin-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Check-in button */
+.checkin-btn-in {
+  background: linear-gradient(135deg, #059669, #10b981);
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(16, 185, 129, 0.3);
+}
+
+.checkin-btn-in::before {
+  background: linear-gradient(135deg, #047857, #059669);
+}
+
+.checkin-btn-in:hover {
+  box-shadow: 0 12px 40px rgba(16, 185, 129, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Check-out button */
+.checkin-btn-out {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  color: #fff;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.3);
+}
+
+.checkin-btn-out::before {
+  background: linear-gradient(135deg, #b91c1c, #dc2626);
+}
+
+.checkin-btn-out:hover {
+  box-shadow: 0 12px 40px rgba(239, 68, 68, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Button icon */
+.checkin-btn-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(4px);
+}
+
+.checkin-btn-icon .material-symbols-outlined {
+  font-size: 32px;
+}
+
+/* Button text */
+.checkin-btn-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.checkin-btn-label {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+
+.checkin-btn-sub {
+  font-size: 13px;
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+/* ===== Face Verify Modal ===== */
+.face-verify-modal {
+  max-width: 600px !important;
+}
+
+/* Camera */
+.camera-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  background: #000;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1);
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+/* Verify overlays */
+.verify-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  z-index: 10;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.verify-overlay p {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.verify-success {
+  background: rgba(16, 185, 129, 0.8);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.verify-fail {
+  background: rgba(239, 68, 68, 0.8);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+/* Face indicator */
+.face-indicator {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: #fbbf24;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.face-indicator .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.face-indicator.detected {
+  background: rgba(16, 185, 129, 0.85);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+/* Model loading */
+.model-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  gap: 16px;
+  z-index: 10;
+}
+
+.model-loading-overlay p {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Camera Controls */
+.camera-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface-container-low);
+}
+
+/* Verify button */
+.btn-verify {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  border: none;
+  border-radius: var(--radius-xl);
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+
+.btn-verify-in {
+  background: linear-gradient(135deg, #059669, #10b981);
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
+}
+
+.btn-verify-in:hover:not(:disabled) {
+  box-shadow: 0 6px 24px rgba(16, 185, 129, 0.5);
+  transform: scale(1.03);
+}
+
+.btn-verify-out {
+  background: linear-gradient(135deg, #dc2626, #ef4444);
+  box-shadow: 0 4px 16px rgba(239, 68, 68, 0.3);
+}
+
+.btn-verify-out:hover:not(:disabled) {
+  box-shadow: 0 6px 24px rgba(239, 68, 68, 0.5);
+  transform: scale(1.03);
+}
+
+.btn-verify:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.camera-hint {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  text-align: center;
+  margin: 0;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .checkin-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .checkin-btn {
+    max-width: 100%;
+    min-width: 0;
+    padding: 20px 24px;
+    gap: 16px;
+  }
+
+  .checkin-btn-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .checkin-btn-icon .material-symbols-outlined {
+    font-size: 26px;
+  }
+
+  .checkin-btn-label {
+    font-size: 18px;
+  }
+
+  .face-verify-modal {
+    max-width: 100% !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .checkin-btn {
+    padding: 16px 20px;
+  }
+
+  .checkin-btn-label {
+    font-size: 16px;
+  }
+
+  .checkin-btn-sub {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,295 @@
+/* =============================================
+   SIGNATURE PAD COMPONENT
+   ============================================= */
+.signature-pad-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.signature-pad-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--on-surface);
+  text-align: center;
+}
+
+.signature-pad-sub-label {
+  font-size: 11px;
+  color: var(--on-surface-variant);
+  font-style: italic;
+  text-align: center;
+}
+
+.signature-pad-canvas-wrapper {
+  position: relative;
+  border: 2px dashed var(--outline-variant);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  cursor: crosshair;
+  background: #fff;
+  transition: border-color 0.2s ease;
+}
+
+.signature-pad-canvas-wrapper:hover:not(.readonly):not(.saved) {
+  border-color: var(--primary);
+}
+
+.signature-pad-canvas-wrapper.saved {
+  border-color: var(--success, #22c55e);
+  border-style: solid;
+  cursor: default;
+}
+
+.signature-pad-canvas-wrapper.readonly {
+  cursor: default;
+  border-style: solid;
+  border-color: var(--outline-variant);
+}
+
+.signature-pad-canvas-wrapper canvas {
+  display: block;
+  touch-action: none;
+}
+
+.signature-pad-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--on-surface-variant);
+  opacity: 0.4;
+  pointer-events: none;
+  font-size: 13px;
+}
+
+.signature-pad-placeholder .material-symbols-outlined {
+  font-size: 28px;
+}
+
+.signature-pad-saved-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  color: var(--success, #22c55e);
+}
+
+.signature-pad-saved-badge .material-symbols-outlined {
+  font-size: 22px;
+}
+
+.signature-pad-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.sig-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--on-surface);
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sig-btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.sig-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sig-btn .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.sig-btn-save {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.sig-btn-save:hover:not(:disabled) {
+  opacity: 0.9;
+  background: var(--primary);
+}
+
+.sig-btn-clear {
+  color: var(--error, #ef4444);
+  border-color: var(--error, #ef4444);
+}
+
+.sig-btn-clear:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.06);
+}
+
+/* =============================================
+   DOCUMENT PREVIEW (Phiếu / Quyết định)
+   ============================================= */
+.document-preview {
+  background: #fff;
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Times New Roman', serif;
+  color: #000;
+  line-height: 1.6;
+}
+
+.document-preview .doc-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.document-preview .doc-header .doc-republic {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.document-preview .doc-header .doc-motto {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.document-preview .doc-header .doc-line {
+  width: 120px;
+  height: 1px;
+  background: #000;
+  margin: 4px auto 16px;
+}
+
+.document-preview .doc-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.document-preview .doc-date {
+  text-align: center;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.document-preview .doc-info {
+  margin-bottom: 16px;
+}
+
+.document-preview .doc-info-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.document-preview .doc-info-label {
+  font-weight: 600;
+  min-width: 140px;
+}
+
+.document-preview .doc-info-value {
+  flex: 1;
+}
+
+.document-preview .doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 13px;
+}
+
+.document-preview .doc-table th,
+.document-preview .doc-table td {
+  border: 1px solid #333;
+  padding: 6px 10px;
+  text-align: left;
+}
+
+.document-preview .doc-table th {
+  background: #f0f0f0;
+  font-weight: 600;
+  text-align: center;
+}
+
+.document-preview .doc-signatures {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 32px;
+  gap: 16px;
+}
+
+.document-preview .doc-sig-block {
+  text-align: center;
+  flex: 1;
+}
+
+.document-preview .doc-sig-title {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.document-preview .doc-sig-note {
+  font-size: 12px;
+  font-style: italic;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+/* Workflow Status Badges */
+.workflow-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.workflow-status.nhap {
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.workflow-status.cho_duyet {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.workflow-status.da_duyet {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.workflow-status.hoan_thanh {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.workflow-status.tu_choi {
+  background: #fee2e2;
+  color: #dc2626;
+}

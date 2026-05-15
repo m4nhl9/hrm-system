@@ -1,0 +1,276 @@
+/* =============================================
+   FACE REGISTRATION - Camera & Detection Styles
+   ============================================= */
+
+/* Modal override for face registration */
+.face-modal {
+  max-width: 680px !important;
+}
+
+.face-modal-body {
+  padding: 0 !important;
+}
+
+/* Camera Container */
+.camera-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.camera-viewport {
+  position: relative;
+  width: 100%;
+  background: #000;
+  border-radius: 0;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.camera-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scaleX(-1); /* Mirror for selfie */
+}
+
+.camera-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1); /* Match mirror */
+}
+
+/* Face Detection Indicator */
+.face-indicator {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(8px);
+  color: #fbbf24;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.face-indicator .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.face-indicator.detected {
+  background: rgba(16, 185, 129, 0.85);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+  animation: indicatorPulse 2s ease-in-out infinite;
+}
+
+@keyframes indicatorPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+  50% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.7); }
+}
+
+/* Model Loading Overlay */
+.model-loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  gap: 16px;
+  z-index: 10;
+}
+
+.model-loading-overlay p {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Camera Controls */
+.camera-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px;
+  background: var(--surface-container-low);
+  width: 100%;
+}
+
+.btn-capture {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  background: var(--surface-container-lowest);
+  color: var(--primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 40, 142, 0.2);
+}
+
+.btn-capture:hover:not(:disabled) {
+  background: var(--primary);
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 6px 24px rgba(0, 40, 142, 0.35);
+}
+
+.btn-capture:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.btn-capture:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  border-color: var(--outline-variant);
+  color: var(--outline);
+}
+
+.camera-hint {
+  font-size: 13px;
+  color: var(--on-surface-variant);
+  text-align: center;
+  margin: 0;
+}
+
+/* Captured Image Preview */
+.captured-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.preview-image-wrapper {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  display: block;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.preview-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.9);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(16, 185, 129, 0.4);
+  white-space: nowrap;
+}
+
+.preview-badge .material-symbols-outlined {
+  font-size: 20px;
+}
+
+/* Preview Info */
+.preview-info {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-container-low);
+}
+
+.preview-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.preview-info-item > .material-symbols-outlined {
+  font-size: 22px;
+  color: var(--primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.preview-info-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.preview-info-item strong {
+  font-size: 12px;
+  color: var(--on-surface-variant);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.preview-info-item span {
+  font-size: 14px;
+  color: var(--on-surface);
+  font-weight: 500;
+}
+
+/* Face Thumbnail in Table */
+.face-thumbnail-wrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px solid var(--outline-variant);
+  flex-shrink: 0;
+}
+
+.face-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .face-modal {
+    max-width: 100% !important;
+    max-height: 95vh !important;
+  }
+
+  .btn-capture {
+    width: 64px;
+    height: 64px;
+  }
+
+  .preview-image {
+    max-height: 280px;
+  }
+}
